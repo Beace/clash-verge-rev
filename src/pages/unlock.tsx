@@ -230,8 +230,6 @@ const UnlockPage = () => {
     return theme.palette.divider
   }
 
-  const isDark = theme.palette.mode === 'dark'
-
   return (
     <BasePage
       title={t('tests.unlock.page.title')}
@@ -280,15 +278,19 @@ const UnlockPage = () => {
                 variant="outlined"
                 sx={{
                   height: '100%',
-                  borderRadius: 2,
-                  borderLeft: `4px solid ${getStatusBorderColor(item.status)}`,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
+                  borderRadius: '12px',
+                  border: '1px solid var(--border-subtle)',
+                  borderLeft: `3px solid ${getStatusBorderColor(item.status)}`,
+                  backgroundColor: 'var(--surface-bg)',
+                  boxShadow: 'var(--card-shadow)',
                   position: 'relative',
                   overflow: 'hidden',
+                  transition:
+                    'background-color 150ms ease, border-color 150ms ease',
                   '&:hover': {
-                    backgroundColor: isDark
-                      ? alpha(theme.palette.primary.dark, 0.05)
-                      : alpha(theme.palette.primary.light, 0.05),
+                    backgroundColor: 'var(--surface-hover)',
+                    borderColor: 'var(--border-strong)',
+                    borderLeftColor: getStatusBorderColor(item.status),
                   },
                   display: 'flex',
                   flexDirection: 'column',

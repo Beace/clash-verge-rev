@@ -33,34 +33,69 @@ export const LayoutItem = (props: Props) => {
     <ListItem
       ref={sortable?.ref}
       style={sortable?.style}
-      sx={{ py: 0.5, maxWidth: 250, mx: 'auto', padding: '4px 0px' }}
+      sx={{ py: 0.25, px: 0, maxWidth: 250, mx: 'auto' }}
     >
       <ListItemButton
         ref={sortable?.handleRef}
         selected={!!match}
         sx={[
           {
-            borderRadius: 2,
-            marginLeft: 1.25,
-            paddingLeft: 1,
-            paddingRight: 1,
-            marginRight: 1.25,
+            borderRadius: '8px',
+            height: 35,
+            px: 1.25,
+            py: 0,
+            gap: 1.25,
             cursor: 'pointer',
+            '& .MuiListItemIcon-root': {
+              minWidth: 20,
+              color: 'text.secondary',
+              transition: 'color 150ms ease',
+              '& svg': {
+                fontSize: 19,
+              },
+            },
+            '& .MuiListItemText-root': {
+              margin: 0,
+            },
             '& .MuiListItemText-primary': {
-              color: 'text.primary',
-              fontWeight: '700',
+              color: 'text.secondary',
+              fontSize: '13.5px',
+              fontWeight: 500,
+              letterSpacing: '-0.005em',
+              transition: 'color 150ms ease',
+            },
+            '&:hover': {
+              '& .MuiListItemIcon-root': {
+                color: 'text.primary',
+              },
+              '& .MuiListItemText-primary': {
+                color: 'text.primary',
+              },
             },
           },
           ({ palette: { mode, primary } }) => {
             const bgcolor =
               mode === 'light'
-                ? alpha(primary.main, 0.15)
-                : alpha(primary.main, 0.35)
-            const color = mode === 'light' ? '#1f1f1f' : '#ffffff'
+                ? alpha(primary.main, 0.1)
+                : alpha(primary.main, 0.18)
+            const activeColor = mode === 'light' ? primary.main : primary.light
             return {
-              '&.Mui-selected': { bgcolor },
-              '&.Mui-selected:hover': { bgcolor },
-              '&.Mui-selected .MuiListItemText-primary': { color },
+              '&.Mui-selected': {
+                bgcolor,
+                '& .MuiListItemIcon-root': {
+                  color: activeColor,
+                },
+                '& .MuiListItemText-primary': {
+                  color: mode === 'light' ? primary.dark : '#FFFFFF',
+                  fontWeight: 600,
+                },
+              },
+              '&.Mui-selected:hover': {
+                bgcolor:
+                  mode === 'light'
+                    ? alpha(primary.main, 0.14)
+                    : alpha(primary.main, 0.24),
+              },
             }
           },
         ]}
@@ -69,26 +104,12 @@ export const LayoutItem = (props: Props) => {
         onClick={() => navigate(to)}
       >
         {(effectiveMenuIcon === 'monochrome' || !effectiveMenuIcon) && (
-          <ListItemIcon
-            sx={{
-              color: 'text.primary',
-              marginLeft: '6px',
-              cursor: 'inherit',
-            }}
-          >
-            {icon[0]}
-          </ListItemIcon>
+          <ListItemIcon sx={{ cursor: 'inherit' }}>{icon[0]}</ListItemIcon>
         )}
         {effectiveMenuIcon === 'colorful' && (
           <ListItemIcon sx={{ cursor: 'inherit' }}>{icon[1]}</ListItemIcon>
         )}
-        <ListItemText
-          sx={{
-            textAlign: 'center',
-            marginLeft: effectiveMenuIcon === 'disable' ? '' : '-35px',
-          }}
-          primary={children}
-        />
+        <ListItemText primary={children} />
       </ListItemButton>
     </ListItem>
   )

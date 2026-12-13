@@ -27,7 +27,6 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
     ref,
   ) => {
     const theme = useTheme()
-    const isDark = theme.palette.mode === 'dark'
 
     // 统一的标题截断样式
     const titleTruncateStyle = {
@@ -45,20 +44,22 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          borderRadius: 2,
-          backgroundColor: isDark ? '#282a36' : '#ffffff',
+          borderRadius: '12px',
+          backgroundColor: 'var(--surface-bg)',
+          border: '1px solid var(--border-subtle)',
+          boxShadow: 'var(--card-shadow)',
+          transition: 'border-color 150ms ease, box-shadow 150ms ease',
         }}
         ref={ref}
       >
         <Box
           sx={{
             px: 2,
-            py: 1,
+            py: 1.25,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: 1,
-            borderColor: 'divider',
+            borderBottom: '1px solid var(--divider-color)',
           }}
         >
           <Box
@@ -75,13 +76,16 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: 1.5,
-                width: 38,
-                height: 38,
-                mr: 1.5,
+                borderRadius: '8px',
+                width: 28,
+                height: 28,
+                mr: 1.25,
                 flexShrink: 0,
-                backgroundColor: alpha(theme.palette[iconColor].main, 0.12),
+                backgroundColor: alpha(theme.palette[iconColor].main, 0.1),
                 color: theme.palette[iconColor].main,
+                '& svg': {
+                  fontSize: 17,
+                },
               }}
             >
               {icon}
@@ -89,11 +93,13 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
             <Box sx={{ minWidth: 0, flex: 1 }}>
               {typeof title === 'string' ? (
                 <Typography
-                  variant="h6"
+                  variant="subtitle2"
                   sx={{
                     ...titleTruncateStyle,
-                    fontWeight: 'medium',
-                    fontSize: 18,
+                    fontWeight: 600,
+                    fontSize: '14px',
+                    letterSpacing: '-0.01em',
+                    color: 'text.primary',
                   }}
                   title={title}
                 >
@@ -104,7 +110,7 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
               )}
             </Box>
           </Box>
-          {action && <Box sx={{ ml: 2, flexShrink: 0 }}>{action}</Box>}
+          {action && <Box sx={{ ml: 1.5, flexShrink: 0 }}>{action}</Box>}
         </Box>
         <Box
           sx={{

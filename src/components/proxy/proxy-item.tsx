@@ -31,21 +31,23 @@ interface Props {
 }
 
 const Widget = styled(Box)(() => ({
-  padding: '3px 6px',
-  fontSize: 14,
-  borderRadius: '4px',
+  padding: '2px 7px',
+  fontSize: 12,
+  fontWeight: 500,
+  fontVariantNumeric: 'tabular-nums',
+  borderRadius: '6px',
 }))
 
 const TypeBox = styled('span')(({ theme }) => ({
   display: 'inline-block',
-  border: '1px solid #ccc',
-  borderColor: alpha(theme.palette.text.secondary, 0.36),
-  color: alpha(theme.palette.text.secondary, 0.42),
-  borderRadius: 4,
+  backgroundColor: 'var(--surface-muted)',
+  color: theme.palette.text.secondary,
+  borderRadius: 5,
   fontSize: 10,
+  fontWeight: 500,
   marginRight: '4px',
-  padding: '0 2px',
-  lineHeight: 1.25,
+  padding: '1px 5px',
+  lineHeight: 1.35,
 }))
 
 export const ProxyItem = (props: Props) => {
@@ -71,28 +73,39 @@ export const ProxyItem = (props: Props) => {
         selected={!unresolved && selected}
         onClick={unresolved ? undefined : () => onClick?.(member)}
         sx={[
-          { borderRadius: 1 },
+          { borderRadius: '9px' },
           ({ palette: { mode, primary } }) => {
-            const bgcolor = mode === 'light' ? '#ffffff' : '#24252f'
-            const selectColor = mode === 'light' ? primary.main : primary.light
             const showDelay = delayValue > 0
 
             return {
+              backgroundColor: 'var(--surface-bg)',
+              border: '1px solid var(--border-subtle)',
+              marginBottom: '6px',
+              height: '40px',
+              px: 1.5,
+              '&:hover': {
+                backgroundColor: 'var(--surface-hover)',
+                borderColor: 'var(--border-strong)',
+              },
               '&:hover .the-check': { display: !showDelay ? 'block' : 'none' },
               '&:hover .the-delay': { display: showDelay ? 'block' : 'none' },
               '&:hover .the-icon': { display: 'none' },
               '&.Mui-selected': {
-                width: `calc(100% + 3px)`,
-                marginLeft: `-3px`,
-                borderLeft: `3px solid ${selectColor}`,
+                borderColor: alpha(
+                  primary.main,
+                  mode === 'light' ? 0.45 : 0.55,
+                ),
                 bgcolor:
                   mode === 'light'
-                    ? alpha(primary.main, 0.15)
-                    : alpha(primary.main, 0.35),
+                    ? alpha(primary.main, 0.07)
+                    : alpha(primary.main, 0.14),
+                '&:hover': {
+                  bgcolor:
+                    mode === 'light'
+                      ? alpha(primary.main, 0.1)
+                      : alpha(primary.main, 0.18),
+                },
               },
-              backgroundColor: bgcolor,
-              marginBottom: '8px',
-              height: '40px',
             }
           },
         ]}

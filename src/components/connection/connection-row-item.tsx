@@ -21,11 +21,12 @@ interface Props {
 const tagStyle = {
   boxSizing: 'border-box',
   maxWidth: '100%',
-  padding: '0 4px',
-  border: '1px solid rgba(128,128,128,0.35)',
-  borderRadius: 4,
-  fontSize: 10,
-  lineHeight: 1.375,
+  padding: '1px 6px',
+  backgroundColor: 'var(--surface-muted)',
+  borderRadius: 5,
+  fontSize: 10.5,
+  fontWeight: 500,
+  lineHeight: 1.4,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
@@ -37,7 +38,7 @@ const itemStyle = {
   display: 'flex',
   alignItems: 'center',
   gap: 8,
-  padding: '6px 48px 6px 12px',
+  padding: '8px 48px 8px 16px',
   borderBottom: '1px solid var(--divider-color)',
   position: 'relative',
   overflow: 'hidden',
@@ -51,7 +52,8 @@ const contentStyle = {
 } as const
 
 const primaryStyle = {
-  fontSize: 14,
+  fontSize: 13.5,
+  fontWeight: 500,
   lineHeight: 1.4,
   overflow: 'hidden',
   textOverflow: 'ellipsis',
@@ -61,8 +63,8 @@ const primaryStyle = {
 const tagsStyle = {
   display: 'flex',
   flexWrap: 'wrap',
-  gap: 4,
-  marginTop: 4,
+  gap: 5,
+  marginTop: 5,
   overflow: 'hidden',
 } as const
 

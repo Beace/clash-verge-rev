@@ -5,23 +5,27 @@ import type { SearchState } from '@/components/base'
 import { buildRegex } from '@/utils/search-matcher'
 
 const Item = styled(Box)(({ theme: { palette, typography } }) => ({
-  padding: '8px 0',
-  margin: '0 12px',
-  lineHeight: 1.35,
-  borderBottom: `1px solid ${palette.divider}`,
-  fontSize: '0.875rem',
+  padding: '8px 16px',
+  lineHeight: 1.45,
+  borderBottom: `1px solid var(--divider-color)`,
+  fontSize: '12.5px',
   fontFamily: typography.fontFamily,
   userSelect: 'text',
   '& .time': {
     color: palette.text.secondary,
+    fontSize: '11.5px',
+    fontVariantNumeric: 'tabular-nums',
   },
   '& .type': {
     display: 'inline-block',
     marginLeft: 8,
+    padding: '0 6px',
     textAlign: 'center',
-    borderRadius: 2,
+    borderRadius: 5,
+    fontSize: '10.5px',
     textTransform: 'uppercase',
-    fontWeight: '600',
+    fontWeight: 600,
+    backgroundColor: 'var(--surface-muted)',
   },
   '& .type[data-type="error"], & .type[data-type="err"]': {
     color: palette.error.main,
@@ -37,8 +41,8 @@ const Item = styled(Box)(({ theme: { palette, typography } }) => ({
     overflowWrap: 'anywhere',
   },
   '& .highlight': {
-    backgroundColor: palette.mode === 'dark' ? '#ffeb3b40' : '#ffeb3b90',
-    borderRadius: 2,
+    backgroundColor: palette.mode === 'dark' ? '#f59e0b40' : '#fde04780',
+    borderRadius: 3,
     padding: '0 2px',
   },
 }))

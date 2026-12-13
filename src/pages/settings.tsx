@@ -1,5 +1,5 @@
 import { GitHub, HelpOutlineRounded, Telegram } from '@mui/icons-material'
-import { Box, ButtonGroup, IconButton, Grid } from '@mui/material'
+import { Box, IconButton, Grid } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useTranslation } from 'react-i18next'
 
@@ -10,7 +10,6 @@ import SettingVergeAdvanced from '@/components/setting/setting-verge-advanced'
 import SettingVergeBasic from '@/components/setting/setting-verge-basic'
 import { SettingsSearch } from '@/components/setting/settings-search'
 import { showNotice } from '@/services/notice-service'
-import { useThemeMode } from '@/services/states'
 import { openExternalUrl } from '@/utils/open-external-url'
 
 const SettingPage = () => {
@@ -36,8 +35,13 @@ const SettingPage = () => {
     openExternalUrl('https://t.me/clash_verge_re').catch(onError),
   )
 
-  const mode = useThemeMode()
-  const isDark = mode === 'light' ? false : true
+  const sectionCardSx = {
+    borderRadius: '12px',
+    backgroundColor: 'var(--surface-bg)',
+    border: '1px solid var(--border-subtle)',
+    boxShadow: 'var(--card-shadow)',
+    overflow: 'hidden',
+  }
 
   return (
     <SettingsSearch>
@@ -48,42 +52,42 @@ const SettingPage = () => {
             <Box
               sx={{
                 display: 'flex',
-                gap: 1,
+                gap: 0.75,
                 flexWrap: 'wrap',
                 alignItems: 'center',
               }}
             >
               {searchHeader}
-              <ButtonGroup
-                variant="contained"
+              <Box
                 aria-label={t('settings.page.actionsGroupLabel')}
+                sx={{ display: 'flex', alignItems: 'center', gap: 0.25 }}
               >
                 <IconButton
-                  size="medium"
+                  size="small"
                   color="inherit"
                   title={t('settings.page.actions.manual')}
                   onClick={toGithubDoc}
                 >
-                  <HelpOutlineRounded fontSize="inherit" />
+                  <HelpOutlineRounded fontSize="small" />
                 </IconButton>
                 <IconButton
-                  size="medium"
+                  size="small"
                   color="inherit"
                   title={t('settings.page.actions.telegram')}
                   onClick={toTelegramChannel}
                 >
-                  <Telegram fontSize="inherit" />
+                  <Telegram fontSize="small" />
                 </IconButton>
 
                 <IconButton
-                  size="medium"
+                  size="small"
                   color="inherit"
                   title={t('settings.page.actions.github')}
                   onClick={toGithubRepo}
                 >
-                  <GitHub fontSize="inherit" />
+                  <GitHub fontSize="small" />
                 </IconButton>
-              </ButtonGroup>
+              </Box>
             </Box>
           }
         >
@@ -95,40 +99,18 @@ const SettingPage = () => {
             sx={{ display: hidden ? 'none' : undefined }}
           >
             <Grid size={6}>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  marginBottom: 1.5,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
+              <Box sx={{ ...sectionCardSx, mb: 1.5 }}>
                 <SettingSystem onError={onError} />
               </Box>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
+              <Box sx={sectionCardSx}>
                 <SettingClash onError={onError} />
               </Box>
             </Grid>
             <Grid size={6}>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  marginBottom: 1.5,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
+              <Box sx={{ ...sectionCardSx, mb: 1.5 }}>
                 <SettingVergeBasic onError={onError} />
               </Box>
-              <Box
-                sx={{
-                  borderRadius: 2,
-                  backgroundColor: isDark ? '#282a36' : '#ffffff',
-                }}
-              >
+              <Box sx={sectionCardSx}>
                 <SettingVergeAdvanced onError={onError} />
               </Box>
             </Grid>

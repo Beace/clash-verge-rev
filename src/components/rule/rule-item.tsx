@@ -3,8 +3,13 @@ import { Rule } from 'tauri-plugin-mihomo-api'
 
 const Item = styled(Box)(({ theme }) => ({
   display: 'flex',
-  padding: '4px 16px',
+  alignItems: 'center',
+  padding: '8px 16px',
   color: theme.palette.text.primary,
+  transition: 'background-color 120ms ease',
+  '&:hover': {
+    backgroundColor: theme.palette.action.hover,
+  },
 }))
 
 const COLOR = [
@@ -38,33 +43,51 @@ const RuleItem = (props: Props) => {
     <Item sx={{ borderBottom: '1px solid var(--divider-color)' }}>
       <Typography
         color="text.secondary"
-        variant="body2"
-        sx={{ lineHeight: 2, minWidth: 30, mr: 2.25, textAlign: 'center' }}
+        variant="caption"
+        sx={{
+          minWidth: 34,
+          mr: 2,
+          textAlign: 'right',
+          fontVariantNumeric: 'tabular-nums',
+          opacity: 0.7,
+        }}
       >
         {lineNo}
       </Typography>
 
-      <Box sx={{ userSelect: 'text' }}>
-        <Typography component="h6" variant="subtitle1" color="text.primary">
+      <Box sx={{ userSelect: 'text', minWidth: 0, flex: 1 }}>
+        <Typography
+          component="h6"
+          variant="body2"
+          color="text.primary"
+          sx={{ fontWeight: 500, fontSize: '13.5px', lineHeight: 1.4 }}
+        >
           {value.payload || '-'}
         </Typography>
 
-        <Typography
-          component="span"
-          variant="body2"
-          color="text.secondary"
-          sx={{ mr: 3, minWidth: 120, display: 'inline-block' }}
-        >
-          {typeof value.type === 'string' ? value.type : value.type.Unknown}
-        </Typography>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mt: 0.25 }}>
+          <Typography
+            component="span"
+            variant="caption"
+            color="text.secondary"
+            sx={{
+              fontSize: '11.5px',
+              minWidth: 112,
+              display: 'inline-block',
+            }}
+          >
+            {typeof value.type === 'string' ? value.type : value.type.Unknown}
+          </Typography>
 
-        <Typography
-          component="span"
-          variant="body2"
-          color={parseColor(value.proxy)}
-        >
-          {value.proxy}
-        </Typography>
+          <Typography
+            component="span"
+            variant="caption"
+            color={parseColor(value.proxy)}
+            sx={{ fontWeight: 600, fontSize: '11.5px' }}
+          >
+            {value.proxy}
+          </Typography>
+        </Box>
       </Box>
     </Item>
   )

@@ -1,5 +1,5 @@
 import { LanOutlined, LanRounded, WarningRounded } from '@mui/icons-material'
-import { Box, Button, ButtonGroup, Typography } from '@mui/material'
+import { Box, Button, Typography } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -143,24 +143,58 @@ const ProxyPage = () => {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ProviderButton />
 
-          <ButtonGroup size="small">
-            {CLASH_MODES.map((mode) => (
-              <Button
-                key={mode}
-                variant={mode === currentMode ? 'contained' : 'outlined'}
-                onClick={() => onChangeMode(mode)}
-                sx={{ textTransform: 'capitalize' }}
-              >
-                {t(`proxies.page.modes.${mode}`)}
-              </Button>
-            ))}
-          </ButtonGroup>
+          <Box
+            sx={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 0.35,
+              p: '3px',
+              borderRadius: '9px',
+              bgcolor: 'var(--surface-muted)',
+              border: '1px solid var(--border-subtle)',
+            }}
+          >
+            {CLASH_MODES.map((mode) => {
+              const isActive = mode === currentMode
+              return (
+                <Button
+                  key={mode}
+                  size="small"
+                  variant="text"
+                  onClick={() => onChangeMode(mode)}
+                  sx={(theme) => ({
+                    minWidth: 0,
+                    px: 1.35,
+                    py: 0.35,
+                    borderRadius: '6px',
+                    fontSize: '12.5px',
+                    fontWeight: isActive ? 600 : 500,
+                    textTransform: 'capitalize',
+                    bgcolor: isActive ? 'var(--surface-bg)' : 'transparent',
+                    color: isActive ? 'primary.main' : 'text.secondary',
+                    boxShadow: isActive
+                      ? theme.palette.mode === 'light'
+                        ? '0 1px 2px rgba(15, 23, 42, 0.08)'
+                        : '0 1px 3px rgba(0, 0, 0, 0.35)'
+                      : 'none',
+                    '&:hover': {
+                      bgcolor: isActive
+                        ? 'var(--surface-bg)'
+                        : 'rgba(128, 128, 128, 0.08)',
+                      color: isActive ? 'primary.main' : 'text.primary',
+                    },
+                  })}
+                >
+                  {t(`proxies.page.modes.${mode}`)}
+                </Button>
+              )
+            })}
+          </Box>
 
           <Button
             size="small"
             variant={isChainMode ? 'contained' : 'outlined'}
             onClick={onToggleChainMode}
-            sx={{ ml: 1 }}
             startIcon={
               isChainMode ? (
                 <LanRounded fontSize="small" />

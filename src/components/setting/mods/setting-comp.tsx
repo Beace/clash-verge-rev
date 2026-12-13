@@ -51,13 +51,31 @@ export const SettingItem: React.FC<ItemProps> = ({
   }
 
   return clickable ? (
-    <ListItem data-setting-target={searchTarget} disablePadding>
-      <ListItemButton onClick={handleClick} disabled={isLoading}>
-        <ListItemText primary={primary} secondary={secondary} />
+    <ListItem
+      data-setting-target={searchTarget}
+      disablePadding
+      sx={{
+        '& + &': {
+          borderTop: '1px solid var(--divider-color)',
+        },
+      }}
+    >
+      <ListItemButton
+        onClick={handleClick}
+        disabled={isLoading}
+        sx={{ px: 2, py: 0.9 }}
+      >
+        <ListItemText
+          primary={primary}
+          secondary={secondary}
+          slotProps={{
+            secondary: { sx: { fontSize: '12px', mt: 0.25 } },
+          }}
+        />
         {isLoading ? (
-          <CircularProgress color="inherit" size={20} />
+          <CircularProgress color="inherit" size={18} />
         ) : (
-          <ChevronRightRounded />
+          <ChevronRightRounded sx={{ fontSize: 18, color: 'text.secondary' }} />
         )}
       </ListItemButton>
     </ListItem>
@@ -65,12 +83,19 @@ export const SettingItem: React.FC<ItemProps> = ({
     <ListItem
       data-setting-target={searchTarget}
       sx={{
-        pt: '5px',
-        pb: '5px',
+        px: 2,
+        py: 0.8,
+        transition: 'background-color 150ms ease',
         '&:hover': { bgcolor: 'action.hover' },
       }}
     >
-      <ListItemText primary={primary} secondary={secondary} />
+      <ListItemText
+        primary={primary}
+        secondary={secondary}
+        slotProps={{
+          secondary: { sx: { fontSize: '12px', mt: 0.25 } },
+        }}
+      />
       {children}
     </ListItem>
   )
@@ -80,15 +105,21 @@ export const SettingList: React.FC<{
   title: string
   children: ReactNode
 }> = ({ title, children }) => (
-  <List>
+  <List sx={{ py: 0.5 }}>
     <ListSubheader
       sx={[
-        { background: 'transparent', fontSize: '16px', fontWeight: '700' },
-        ({ palette }) => {
-          return {
-            color: palette.text.primary,
-          }
+        {
+          background: 'transparent',
+          fontSize: '13.5px',
+          fontWeight: 600,
+          letterSpacing: '-0.01em',
+          lineHeight: '38px',
+          px: 2,
+          borderBottom: '1px solid var(--divider-color)',
         },
+        ({ palette }) => ({
+          color: palette.text.primary,
+        }),
       ]}
       disableSticky
     >

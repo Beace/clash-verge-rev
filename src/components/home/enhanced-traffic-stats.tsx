@@ -67,17 +67,17 @@ const CompactStatCard = memo(
         sx={{
           display: 'flex',
           alignItems: 'center',
-          borderRadius: 2,
-          bgcolor: alpha(colorValue, 0.05),
-          border: `1px solid ${alpha(colorValue, 0.15)}`,
-          padding: '8px',
-          transition: 'all 0.2s ease-in-out',
+          borderRadius: '10px',
+          bgcolor: 'var(--surface-muted)',
+          border: '1px solid var(--border-subtle)',
+          px: 1.25,
+          py: 1,
+          transition: 'background-color 150ms ease, border-color 150ms ease',
           cursor: onClick ? 'pointer' : 'default',
           '&:hover': onClick
             ? {
-                bgcolor: alpha(colorValue, 0.1),
-                border: `1px solid ${alpha(colorValue, 0.3)}`,
-                boxShadow: `0 4px 8px rgba(0,0,0,0.05)`,
+                bgcolor: 'var(--surface-hover)',
+                borderColor: alpha(colorValue, 0.35),
               }
             : {},
         }}
@@ -87,16 +87,19 @@ const CompactStatCard = memo(
         <Grid
           component="div"
           sx={{
-            mr: 1,
-            ml: '2px',
+            mr: 1.25,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            width: 32,
-            height: 32,
-            borderRadius: '50%',
+            width: 28,
+            height: 28,
+            borderRadius: '8px',
             bgcolor: alpha(colorValue, 0.1),
             color: colorValue,
+            flexShrink: 0,
+            '& svg': {
+              fontSize: 16,
+            },
           }}
         >
           {icon}
@@ -104,21 +107,35 @@ const CompactStatCard = memo(
 
         {/* 文本内容 */}
         <Grid component="div" sx={{ flexGrow: 1, minWidth: 0 }}>
-          <Typography variant="caption" color="text.secondary" noWrap>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            noWrap
+            sx={{ display: 'block', fontSize: '11.5px', lineHeight: 1.3 }}
+          >
             {title}
           </Typography>
           <Grid
             component="div"
-            sx={{ display: 'flex', alignItems: 'baseline' }}
+            sx={{ display: 'flex', alignItems: 'baseline', mt: 0.15 }}
           >
             <Typography
               variant="body1"
               noWrap
-              sx={{ mr: 0.5, fontWeight: 'bold' }}
+              sx={{
+                mr: 0.5,
+                fontWeight: 600,
+                fontSize: '14.5px',
+                fontVariantNumeric: 'tabular-nums',
+              }}
             >
               {value}
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography
+              variant="caption"
+              color="text.secondary"
+              sx={{ fontSize: '11px' }}
+            >
               {unit}
             </Typography>
           </Grid>

@@ -15,14 +15,14 @@ export const Switch = styled((props: SwitchProps) => (
     {...props}
   />
 ))(({ theme }) => ({
-  width: 42,
-  height: 26,
+  width: 38,
+  height: 22,
   padding: 0,
   marginRight: 1,
   '& .MuiSwitch-switchBase': {
     padding: 0,
     margin: 2,
-    transitionDuration: '300ms',
+    transitionDuration: '200ms',
     '&.Mui-checked': {
       transform: 'translateX(16px)',
       color: '#fff',
@@ -32,12 +32,12 @@ export const Switch = styled((props: SwitchProps) => (
         border: 0,
       },
       '&.Mui-disabled + .MuiSwitch-track': {
-        opacity: 0.5,
+        opacity: 0.45,
       },
     },
     '&.Mui-focusVisible .MuiSwitch-thumb': {
-      color: '#33cf4d',
-      border: '6px solid #fff',
+      color: theme.palette.primary.main,
+      border: '4px solid #fff',
     },
     '&.Mui-disabled .MuiSwitch-thumb': {
       color:
@@ -46,20 +46,24 @@ export const Switch = styled((props: SwitchProps) => (
           : theme.palette.grey[600],
     },
     '&.Mui-disabled + .MuiSwitch-track': {
-      opacity: theme.palette.mode === 'light' ? 0.7 : 0.3,
+      opacity: theme.palette.mode === 'light' ? 0.65 : 0.3,
     },
   },
   '& .MuiSwitch-thumb': {
     boxSizing: 'border-box',
-    width: 22,
-    height: 22,
+    width: 18,
+    height: 18,
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)',
   },
   '& .MuiSwitch-track': {
-    borderRadius: 26 / 2,
-    backgroundColor: theme.palette.mode === 'light' ? '#BBBBBB' : '#39393D',
+    borderRadius: 999,
+    backgroundColor:
+      theme.palette.mode === 'light'
+        ? 'rgba(15, 23, 42, 0.18)'
+        : 'rgba(255, 255, 255, 0.16)',
     opacity: 1,
     transition: theme.transitions.create(['background-color'], {
-      duration: 500,
+      duration: 200,
     }),
   },
 }))

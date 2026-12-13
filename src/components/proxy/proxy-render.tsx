@@ -18,7 +18,6 @@ import { useTranslation } from 'react-i18next'
 
 import { useIconCache } from '@/hooks/use-icon-cache'
 import { useVerge } from '@/hooks/use-verge'
-import { useThemeMode } from '@/services/states'
 import type { ResolvedProxyMember } from '@/types/proxy-view'
 
 import { ProxyGroupHeaderBlock } from './proxy-group-header-block'
@@ -58,9 +57,6 @@ const ProxyGroupHeader = (props: RenderProps) => {
   const enable_group_icon = verge?.enable_group_icon ?? true
   const toolsOnLeft = verge?.proxy_group_tools_position === 'left'
   const headerId = useId()
-  const mode = useThemeMode()
-  const isDark = mode === 'dark'
-  const itembackgroundcolor = isDark ? '#282A36' : '#ffffff'
   const iconCachePath = useIconCache({
     icon: group.icon,
     cacheKey: group.name.replaceAll(' ', ''),
@@ -78,27 +74,28 @@ const ProxyGroupHeader = (props: RenderProps) => {
         <img
           src={iconCachePath === '' ? group.icon : iconCachePath}
           alt={group.name}
-          width="32px"
-          style={{ marginRight: '12px', borderRadius: '6px' }}
+          width="28px"
+          style={{ marginRight: '10px', borderRadius: '7px' }}
         />
       )}
       {enable_group_icon && group.icon?.trim().startsWith('data') && (
         <img
           src={group.icon}
           alt={group.name}
-          width="32px"
-          style={{ marginRight: '12px', borderRadius: '6px' }}
+          width="28px"
+          style={{ marginRight: '10px', borderRadius: '7px' }}
         />
       )}
       {enable_group_icon && group.icon?.trim().startsWith('<svg') && (
         <img
           src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(group.icon)}`}
           alt={group.name}
-          width="32px"
+          width="28px"
+          style={{ marginRight: '10px' }}
         />
       )}
       <ListItemText
-        sx={{ flex: '0 1 auto', minWidth: 0 }}
+        sx={{ flex: '0 1 auto', minWidth: 0, my: 0.25 }}
         primary={<StyledPrimary>{group.name}</StyledPrimary>}
         secondary={
           <Box
@@ -113,7 +110,8 @@ const ProxyGroupHeader = (props: RenderProps) => {
             <Box
               component="span"
               sx={{
-                marginTop: '2px',
+                display: 'inline-flex',
+                alignItems: 'center',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
               }}
@@ -131,7 +129,7 @@ const ProxyGroupHeader = (props: RenderProps) => {
             sx: {
               display: 'flex',
               alignItems: 'center',
-              color: '#ccc',
+              color: 'text.secondary',
             },
           },
         }}
@@ -143,7 +141,7 @@ const ProxyGroupHeader = (props: RenderProps) => {
     <Tooltip title={t('proxies.page.labels.proxyCount')} arrow>
       <div
         style={{
-          minWidth: '50px',
+          minWidth: '44px',
           display: 'flex',
           justifyContent: toolsOnLeft ? 'start' : 'end',
           alignItems: 'center',
@@ -154,6 +152,10 @@ const ProxyGroupHeader = (props: RenderProps) => {
           label={`${group.members.length}`}
           sx={{
             mr: toolsOnLeft ? 0 : 1,
+            height: 20,
+            fontSize: '11px',
+            fontWeight: 600,
+            fontVariantNumeric: 'tabular-nums',
             backgroundColor: (theme) => alpha(theme.palette.primary.main, 0.1),
             color: (theme) => theme.palette.primary.main,
           }}
@@ -188,20 +190,26 @@ const ProxyGroupHeader = (props: RenderProps) => {
   )
 
   return (
-    <div style={{ padding: '4px 8px' }}>
+    <div style={{ padding: '4px 12px' }}>
       <ListItemButton
         dense
-        sx={{
+        sx={(theme) => ({
+          backgroundColor: 'var(--surface-bg)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: '10px',
+          py: 0.75,
+          px: 1.5,
           boxShadow:
             stickyed && headState?.open
-              ? '0 4px 8px rgba(0, 0, 0, 0.2) !important'
-              : undefined,
-        }}
-        style={{
-          background: itembackgroundcolor,
-          height: '100%',
-          borderRadius: '8px',
-        }}
+              ? theme.palette.mode === 'light'
+                ? '0 4px 14px rgba(15, 23, 42, 0.08)'
+                : '0 4px 16px rgba(0, 0, 0, 0.4)'
+              : 'var(--card-shadow)',
+          '&:hover': {
+            backgroundColor: 'var(--surface-hover)',
+            borderColor: 'var(--border-strong)',
+          },
+        })}
         onClick={() => {
           if (headState?.open) {
             onGroupToggle?.(group)
@@ -213,7 +221,15 @@ const ProxyGroupHeader = (props: RenderProps) => {
           <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
             {toolsOnLeft ? toolsBlock : nameBlock}
             {toolsOnLeft ? nameBlock : toolsBlock}
-            {headState?.open ? <ExpandLessRounded /> : <ExpandMoreRounded />}
+            {headState?.open ? (
+              <ExpandLessRounded
+                sx={{ fontSize: 19, color: 'text.secondary' }}
+              />
+            ) : (
+              <ExpandMoreRounded
+                sx={{ fontSize: 19, color: 'text.secondary' }}
+              />
+            )}
           </Box>
         </Box>
       </ListItemButton>
@@ -315,29 +331,29 @@ export const ProxyRender = memo(function ProxyRender(props: RenderProps) {
 })
 
 const StyledPrimary = styled('span')`
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.5;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `
 const StyledSubtitle = styled('span')`
-  font-size: 13px;
+  font-size: 12.5px;
   overflow: hidden;
-  color: text.secondary;
   text-overflow: ellipsis;
   white-space: nowrap;
 `
 
 const StyledTypeBox = styled(Box)(({ theme }) => ({
   display: 'inline-block',
-  border: '1px solid #ccc',
-  borderColor: alpha(theme.palette.primary.main, 0.5),
-  color: alpha(theme.palette.primary.main, 0.8),
-  borderRadius: 4,
+  backgroundColor: alpha(theme.palette.primary.main, 0.1),
+  color: theme.palette.primary.main,
+  borderRadius: 5,
   fontSize: 10,
-  padding: '0 4px',
-  lineHeight: 1.5,
+  fontWeight: 600,
+  padding: '1px 5px',
+  lineHeight: 1.4,
   marginRight: '8px',
 }))

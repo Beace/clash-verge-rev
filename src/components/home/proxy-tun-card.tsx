@@ -4,16 +4,7 @@ import {
   HelpOutlineRounded,
   SvgIconComponent,
 } from '@mui/icons-material'
-import {
-  Box,
-  Typography,
-  Stack,
-  Paper,
-  Tooltip,
-  alpha,
-  useTheme,
-  Fade,
-} from '@mui/material'
+import { Box, Typography, Paper, Tooltip, Fade } from '@mui/material'
 import { useState, useMemo, useCallback, memo, FC } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -37,55 +28,51 @@ interface TabButtonProps {
 const TabButton: FC<TabButtonProps> = memo(
   ({ isActive, onClick, icon: Icon, label, hasIndicator = false }) => (
     <Paper
-      elevation={isActive ? 2 : 0}
+      elevation={0}
       onClick={onClick}
-      sx={{
+      sx={(theme) => ({
         cursor: 'pointer',
-        px: 2,
-        py: 1,
+        px: 1.5,
+        py: 0.8,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: 1,
-        bgcolor: isActive ? 'primary.main' : 'background.paper',
-        color: isActive ? 'primary.contrastText' : 'text.primary',
-        borderRadius: 1.5,
+        gap: 0.75,
+        bgcolor: isActive ? 'var(--surface-bg)' : 'transparent',
+        color: isActive ? 'primary.main' : 'text.secondary',
+        borderRadius: '7px',
+        border: isActive
+          ? '1px solid var(--border-subtle)'
+          : '1px solid transparent',
+        boxShadow: isActive
+          ? theme.palette.mode === 'light'
+            ? '0 1px 3px rgba(15, 23, 42, 0.08)'
+            : '0 1px 4px rgba(0, 0, 0, 0.35)'
+          : 'none',
         flex: 1,
-        maxWidth: 160,
-        transition: 'all 0.2s ease-in-out',
+        transition: 'all 150ms ease',
         position: 'relative',
         '&:hover': {
-          transform: 'translateY(-1px)',
-          boxShadow: 1,
+          color: isActive ? 'primary.main' : 'text.primary',
         },
-        '&:after': isActive
-          ? {
-              content: '""',
-              position: 'absolute',
-              bottom: -9,
-              left: '50%',
-              width: 2,
-              height: 9,
-              bgcolor: 'primary.main',
-              transform: 'translateX(-50%)',
-            }
-          : {},
-      }}
+      })}
     >
-      <Icon fontSize="small" />
-      <Typography variant="body2" sx={{ fontWeight: isActive ? 600 : 400 }}>
+      <Icon sx={{ fontSize: 16 }} />
+      <Typography
+        variant="body2"
+        noWrap
+        sx={{ fontSize: '13px', fontWeight: isActive ? 600 : 500 }}
+      >
         {label}
       </Typography>
       {hasIndicator && (
         <Box
           sx={{
-            width: 8,
-            height: 8,
+            width: 6,
+            height: 6,
             borderRadius: '50%',
-            bgcolor: isActive ? '#fff' : 'success.main',
-            position: 'absolute',
-            top: 8,
-            right: 8,
+            bgcolor: 'success.main',
+            flexShrink: 0,
           }}
         />
       )}
@@ -101,20 +88,16 @@ interface TabDescriptionProps {
 // 描述文本组件
 const TabDescription: FC<TabDescriptionProps> = memo(
   ({ description, tooltipTitle }) => (
-    <Fade in={true} timeout={200}>
+    <Fade in={true} timeout={180}>
       <Typography
         variant="caption"
         component="div"
         sx={{
-          width: '95%',
+          width: '100%',
           textAlign: 'center',
           color: 'text.secondary',
-          p: 0.8,
-          borderRadius: 1,
-          borderColor: 'primary.main',
-          borderWidth: 1,
-          borderStyle: 'solid',
-          backgroundColor: 'background.paper',
+          fontSize: '12px',
+          px: 1,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -126,7 +109,7 @@ const TabDescription: FC<TabDescriptionProps> = memo(
         {description}
         <Tooltip title={tooltipTitle}>
           <HelpOutlineRounded
-            sx={{ fontSize: 14, opacity: 0.7, flexShrink: 0 }}
+            sx={{ fontSize: 13.5, opacity: 0.65, flexShrink: 0 }}
           />
         </Tooltip>
       </Typography>
@@ -136,7 +119,6 @@ const TabDescription: FC<TabDescriptionProps> = memo(
 
 export const ProxyTunCard: FC = () => {
   const { t } = useTranslation()
-  const theme = useTheme()
   const [activeTab, setActiveTab] = useState<string>(
     () => localStorage.getItem(LOCAL_STORAGE_TAB_KEY) || 'system',
   )
@@ -183,15 +165,22 @@ export const ProxyTunCard: FC = () => {
   }, [activeTab, systemProxyIndicator, enable_tun_mode, isTunModeAvailable, t])
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
-      <Stack
-        direction="row"
-        spacing={1}
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 1.25,
+        width: '100%',
+      }}
+    >
+      <Box
         sx={{
           display: 'flex',
-          justifyContent: 'center',
-          position: 'relative',
-          zIndex: 2,
+          gap: 0.5,
+          p: '4px',
+          borderRadius: '10px',
+          bgcolor: 'var(--surface-muted)',
+          border: '1px solid var(--border-subtle)',
         }}
       >
         <TabButton
@@ -208,30 +197,20 @@ export const ProxyTunCard: FC = () => {
           label={t('settings.sections.system.toggles.tunMode')}
           hasIndicator={enable_tun_mode! && isTunModeAvailable}
         />
-      </Stack>
-
-      <Box
-        sx={{
-          width: '100%',
-          my: 1,
-          position: 'relative',
-          display: 'flex',
-          justifyContent: 'center',
-          overflow: 'visible',
-        }}
-      >
-        <TabDescription
-          description={tabDescription.text}
-          tooltipTitle={tabDescription.tooltip}
-        />
       </Box>
 
+      <TabDescription
+        description={tabDescription.text}
+        tooltipTitle={tabDescription.tooltip}
+      />
+
       <Box
         sx={{
-          mt: 0,
-          p: 1,
-          bgcolor: alpha(theme.palette.primary.main, 0.04),
-          borderRadius: 2,
+          px: 1.25,
+          py: 0.5,
+          bgcolor: 'var(--surface-muted)',
+          border: '1px solid var(--border-subtle)',
+          borderRadius: '10px',
         }}
       >
         <ProxyControlSwitches

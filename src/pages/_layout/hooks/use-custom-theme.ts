@@ -153,87 +153,345 @@ export const useCustomTheme = () => {
     const dt = mode === 'light' ? defaultTheme : defaultDarkTheme
     let muiTheme: MuiTheme
 
-    try {
-      muiTheme = createTheme({
+    const isLight = mode === 'light'
+    const primaryMain = setting.primary_color || dt.primary_color
+    const surfaceBg = isLight ? '#FFFFFF' : '#191B1F'
+    const canvasBg = isLight ? '#FAFAFB' : '#0F1012'
+    const sidebarBg = isLight ? '#F6F7F9' : '#141518'
+    const surfaceMuted = isLight ? '#F1F5F9' : '#1E2026'
+    const borderSubtle = isLight
+      ? 'rgba(15, 23, 42, 0.075)'
+      : 'rgba(255, 255, 255, 0.075)'
+    const borderStrong = isLight
+      ? 'rgba(15, 23, 42, 0.13)'
+      : 'rgba(255, 255, 255, 0.14)'
+    const dividerColor = isLight
+      ? 'rgba(15, 23, 42, 0.06)'
+      : 'rgba(255, 255, 255, 0.065)'
+    const popoverShadow = isLight
+      ? '0 12px 32px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04)'
+      : '0 16px 40px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.28)'
+
+    const buildThemeOptions = (useUserColors: boolean) => {
+      const resolvedPrimary = useUserColors ? primaryMain : dt.primary_color
+      return {
         breakpoints: {
           values: { xs: 0, sm: 650, md: 900, lg: 1200, xl: 1536 },
         },
+        shape: {
+          borderRadius: 10,
+        },
         palette: {
           mode,
-          primary: { main: setting.primary_color || dt.primary_color },
-          secondary: { main: setting.secondary_color || dt.secondary_color },
-          info: { main: setting.info_color || dt.info_color },
-          error: { main: setting.error_color || dt.error_color },
-          warning: { main: setting.warning_color || dt.warning_color },
-          success: { main: setting.success_color || dt.success_color },
+          primary: { main: resolvedPrimary },
+          secondary: {
+            main: useUserColors
+              ? setting.secondary_color || dt.secondary_color
+              : dt.secondary_color,
+          },
+          info: {
+            main: useUserColors
+              ? setting.info_color || dt.info_color
+              : dt.info_color,
+          },
+          error: {
+            main: useUserColors
+              ? setting.error_color || dt.error_color
+              : dt.error_color,
+          },
+          warning: {
+            main: useUserColors
+              ? setting.warning_color || dt.warning_color
+              : dt.warning_color,
+          },
+          success: {
+            main: useUserColors
+              ? setting.success_color || dt.success_color
+              : dt.success_color,
+          },
+          divider: dividerColor,
           text: {
-            primary: setting.primary_text || dt.primary_text,
-            secondary: setting.secondary_text || dt.secondary_text,
+            primary: useUserColors
+              ? setting.primary_text || dt.primary_text
+              : dt.primary_text,
+            secondary: useUserColors
+              ? setting.secondary_text || dt.secondary_text
+              : dt.secondary_text,
           },
           background: {
-            paper: dt.background_color,
-            default: dt.background_color,
+            paper: surfaceBg,
+            default: canvasBg,
+          },
+          action: {
+            hover: isLight
+              ? 'rgba(15, 23, 42, 0.04)'
+              : 'rgba(255, 255, 255, 0.05)',
+            selected: isLight
+              ? alpha(resolvedPrimary, 0.09)
+              : alpha(resolvedPrimary, 0.16),
           },
         },
-        shadows: Array(25).fill('none') as Shadows,
+        shadows: [
+          'none',
+          isLight
+            ? '0 1px 2px rgba(15, 23, 42, 0.04)'
+            : '0 1px 2px rgba(0, 0, 0, 0.24)',
+          isLight
+            ? '0 2px 6px rgba(15, 23, 42, 0.06)'
+            : '0 2px 8px rgba(0, 0, 0, 0.32)',
+          popoverShadow,
+          ...Array(21).fill(popoverShadow),
+        ] as Shadows,
         typography: {
-          fontFamily: setting.font_family
-            ? `${setting.font_family}, ${dt.font_family}`
-            : dt.font_family,
+          fontFamily:
+            useUserColors && setting.font_family
+              ? `${setting.font_family}, ${dt.font_family}`
+              : dt.font_family,
+          fontSize: 13.5,
+          button: {
+            textTransform: 'none' as const,
+            fontWeight: 500,
+          },
         },
-      })
+        components: {
+          MuiCssBaseline: {
+            styleOverrides: {
+              body: {
+                backgroundColor: canvasBg,
+              },
+            },
+          },
+          MuiButton: {
+            defaultProps: {
+              disableElevation: true,
+            },
+            styleOverrides: {
+              root: {
+                borderRadius: 8,
+                fontWeight: 500,
+                letterSpacing: '-0.005em',
+                transition:
+                  'background-color 150ms ease, border-color 150ms ease, color 150ms ease',
+              },
+              sizeSmall: {
+                fontSize: '12.5px',
+                padding: '4px 10px',
+              },
+              outlined: {
+                borderColor: borderStrong,
+                '&:hover': {
+                  borderColor: alpha(resolvedPrimary, 0.5),
+                  backgroundColor: alpha(resolvedPrimary, 0.05),
+                },
+              },
+            },
+          },
+          MuiIconButton: {
+            styleOverrides: {
+              root: {
+                borderRadius: 8,
+                transition:
+                  'background-color 150ms ease, color 150ms ease, transform 120ms ease',
+              },
+            },
+          },
+          MuiListItemButton: {
+            styleOverrides: {
+              root: {
+                transition:
+                  'background-color 150ms ease, border-color 150ms ease, color 150ms ease',
+              },
+            },
+          },
+          MuiOutlinedInput: {
+            styleOverrides: {
+              root: {
+                borderRadius: 8,
+                backgroundColor: surfaceBg,
+                transition:
+                  'border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease',
+                '& .MuiOutlinedInput-notchedOutline': {
+                  borderColor: borderStrong,
+                },
+                '&:hover .MuiOutlinedInput-notchedOutline': {
+                  borderColor: isLight
+                    ? 'rgba(15, 23, 42, 0.25)'
+                    : 'rgba(255, 255, 255, 0.25)',
+                },
+                '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+                  borderColor: resolvedPrimary,
+                  borderWidth: '1px',
+                },
+                '&.Mui-focused': {
+                  boxShadow: `0 0 0 3px ${alpha(resolvedPrimary, 0.14)}`,
+                },
+              },
+              input: {
+                fontSize: '13.5px',
+              },
+            },
+          },
+          MuiChip: {
+            styleOverrides: {
+              root: {
+                borderRadius: 6,
+                fontWeight: 500,
+                fontSize: '11.5px',
+              },
+              sizeSmall: {
+                height: 22,
+              },
+            },
+          },
+          MuiDialog: {
+            styleOverrides: {
+              paper: {
+                borderRadius: 14,
+                backgroundImage: 'none',
+                backgroundColor: isLight ? '#FFFFFF' : '#1C1E23',
+                border: `1px solid ${borderStrong}`,
+                boxShadow: popoverShadow,
+              },
+            },
+          },
+          MuiDialogTitle: {
+            styleOverrides: {
+              root: {
+                fontSize: '16px',
+                fontWeight: 600,
+                letterSpacing: '-0.01em',
+                padding: '16px 20px 10px',
+              },
+            },
+          },
+          MuiDialogContent: {
+            styleOverrides: {
+              root: {
+                padding: '10px 20px 16px',
+              },
+            },
+          },
+          MuiDialogActions: {
+            styleOverrides: {
+              root: {
+                padding: '12px 20px 16px',
+                gap: '8px',
+              },
+            },
+          },
+          MuiBackdrop: {
+            styleOverrides: {
+              root: {
+                backgroundColor: isLight
+                  ? 'rgba(15, 23, 42, 0.22)'
+                  : 'rgba(0, 0, 0, 0.5)',
+                backdropFilter: 'blur(3px)',
+              },
+              invisible: {
+                backgroundColor: 'transparent',
+                backdropFilter: 'none',
+              },
+            },
+          },
+          MuiMenu: {
+            styleOverrides: {
+              paper: {
+                borderRadius: 10,
+                backgroundImage: 'none',
+                backgroundColor: isLight ? '#FFFFFF' : '#1C1E23',
+                border: `1px solid ${borderStrong}`,
+                boxShadow: popoverShadow,
+                padding: '4px',
+              },
+            },
+          },
+          MuiMenuItem: {
+            styleOverrides: {
+              root: {
+                borderRadius: 6,
+                fontSize: '13px',
+                padding: '6px 10px',
+                minHeight: 32,
+              },
+            },
+          },
+          MuiTooltip: {
+            styleOverrides: {
+              tooltip: {
+                borderRadius: 6,
+                fontSize: '11.5px',
+                fontWeight: 500,
+                padding: '5px 9px',
+                backgroundColor: isLight ? '#0F172A' : '#272A32',
+                color: '#F8FAFC',
+                border: isLight ? 'none' : '1px solid rgba(255, 255, 255, 0.1)',
+              },
+              arrow: {
+                color: isLight ? '#0F172A' : '#272A32',
+              },
+            },
+          },
+          MuiLinearProgress: {
+            styleOverrides: {
+              root: {
+                height: 5,
+                borderRadius: 999,
+                backgroundColor: surfaceMuted,
+              },
+              bar: {
+                borderRadius: 999,
+              },
+            },
+          },
+        },
+      }
+    }
+
+    try {
+      muiTheme = createTheme(buildThemeOptions(true))
     } catch (e) {
       console.error('Error creating MUI theme, falling back to defaults:', e)
-      muiTheme = createTheme({
-        breakpoints: {
-          values: { xs: 0, sm: 650, md: 900, lg: 1200, xl: 1536 },
-        },
-        palette: {
-          mode,
-          primary: { main: dt.primary_color },
-          secondary: { main: dt.secondary_color },
-          info: { main: dt.info_color },
-          error: { main: dt.error_color },
-          warning: { main: dt.warning_color },
-          success: { main: dt.success_color },
-          text: { primary: dt.primary_text, secondary: dt.secondary_text },
-          background: {
-            paper: dt.background_color,
-            default: dt.background_color,
-          },
-        },
-        typography: { fontFamily: dt.font_family },
-      })
+      muiTheme = createTheme(buildThemeOptions(false))
     }
 
     const rootEle = document.documentElement
     if (rootEle) {
-      const backgroundColor = mode === 'light' ? '#ECECEC' : dt.background_color
-      const selectColor = mode === 'light' ? '#f5f5f5' : '#3E3E3E'
-      const scrollColor = mode === 'light' ? '#90939980' : '#555555'
-      const dividerColor =
-        mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'
+      const selectColor = isLight ? '#FFFFFF' : '#F8FAFC'
+      const scrollThumb = isLight
+        ? 'rgba(15, 23, 42, 0.16)'
+        : 'rgba(255, 255, 255, 0.16)'
+      const scrollThumbHover = isLight
+        ? 'rgba(15, 23, 42, 0.3)'
+        : 'rgba(255, 255, 255, 0.28)'
+      const cardShadow = isLight
+        ? '0 1px 2px rgba(15, 23, 42, 0.03), 0 1px 1px rgba(15, 23, 42, 0.015)'
+        : '0 1px 2px rgba(0, 0, 0, 0.22)'
+
       rootEle.style.setProperty('--divider-color', dividerColor)
-      rootEle.style.setProperty('--background-color', backgroundColor)
+      rootEle.style.setProperty('--sidebar-bg', sidebarBg)
+      rootEle.style.setProperty('--canvas-bg', canvasBg)
+      rootEle.style.setProperty('--surface-bg', surfaceBg)
+      rootEle.style.setProperty(
+        '--surface-hover',
+        isLight ? '#F8FAFC' : '#1F2228',
+      )
+      rootEle.style.setProperty('--surface-muted', surfaceMuted)
+      rootEle.style.setProperty('--border-subtle', borderSubtle)
+      rootEle.style.setProperty('--border-strong', borderStrong)
+      rootEle.style.setProperty('--card-shadow', cardShadow)
+      rootEle.style.setProperty('--popover-shadow', popoverShadow)
+      rootEle.style.setProperty('--background-color', canvasBg)
       rootEle.style.setProperty('--selection-color', selectColor)
-      rootEle.style.setProperty('--scroller-color', scrollColor)
+      rootEle.style.setProperty('--scroller-color', scrollThumb)
       rootEle.style.setProperty('--primary-main', muiTheme.palette.primary.main)
       rootEle.style.setProperty(
         '--background-color-alpha',
-        alpha(muiTheme.palette.primary.main, 0.1),
+        alpha(muiTheme.palette.primary.main, isLight ? 0.09 : 0.16),
       )
-      rootEle.style.setProperty(
-        '--window-border-color',
-        mode === 'light' ? '#cccccc' : '#1E1E1E',
-      )
-      rootEle.style.setProperty(
-        '--scrollbar-bg',
-        mode === 'light' ? '#f1f1f1' : '#2E303D',
-      )
-      rootEle.style.setProperty(
-        '--scrollbar-thumb',
-        mode === 'light' ? '#c1c1c1' : '#555555',
-      )
+      rootEle.style.setProperty('--window-border-color', borderSubtle)
+      rootEle.style.setProperty('--scrollbar-bg', 'transparent')
+      rootEle.style.setProperty('--scrollbar-thumb', scrollThumb)
+      rootEle.style.setProperty('--scrollbar-thumb-hover', scrollThumbHover)
       rootEle.style.setProperty(
         '--user-background-image',
         hasUserBackground ? `url('${userBackgroundImage}')` : 'none',
@@ -265,24 +523,24 @@ export const useCustomTheme = () => {
       }
       const effectiveInjectedCss = scopedCss ?? setting.css_injection ?? ''
       const globalStyles = `
-        /* 修复滚动条样式 */
+        /* Minimal floating scrollbars */
         ::-webkit-scrollbar {
-          width: 8px;
-          height: 8px;
-          background-color: var(--scrollbar-bg);
+          width: 6px;
+          height: 6px;
+          background-color: transparent;
         }
         ::-webkit-scrollbar-thumb {
           background-color: var(--scrollbar-thumb);
-          border-radius: 4px;
+          border-radius: 999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-          background-color: ${mode === 'light' ? '#a1a1a1' : '#666666'};
+          background-color: var(--scrollbar-thumb-hover);
         }
 
-        /* 背景图处理 */
         body {
           font-family: ${dt.font_family};
-          background-color: var(--background-color);
+          background-color: var(--canvas-bg);
+          color: ${muiTheme.palette.text.primary};
           ${
             hasUserBackground
               ? `
@@ -297,20 +555,13 @@ export const useCustomTheme = () => {
           }
         }
 
-        /* 修复可能的白色边框 */
-        .MuiPaper-root {
-          border-color: var(--window-border-color) !important;
+        *:focus {
+          outline: none;
         }
 
-        /* 确保模态框和对话框也使用暗色主题 */
-        .MuiDialog-paper {
-          background-color: ${mode === 'light' ? '#ffffff' : '#2E303D'} !important;
-        }
-
-        /* 移除可能的白色点或线条 */
-        * {
-          outline: none !important;
-          box-shadow: none !important;
+        *:focus-visible {
+          outline: 2px solid ${alpha(muiTheme.palette.primary.main, 0.45)};
+          outline-offset: 1px;
         }
       `
 

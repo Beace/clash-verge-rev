@@ -3,7 +3,7 @@ import {
   LanguageRounded,
   MultipleStopRounded,
 } from '@mui/icons-material'
-import { Box, Paper, Stack, Typography } from '@mui/material'
+import { Box, Paper, Typography } from '@mui/material'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -45,104 +45,95 @@ export const ClashModeCard = () => {
       ? '\u00A0'
       : t('home.components.clashMode.errors.communication')
 
-  const buttonStyles = (mode: ClashMode) => ({
-    cursor: 'pointer',
-    px: 2,
-    py: 1.2,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 1,
-    bgcolor: mode === currentMode ? 'primary.main' : 'background.paper',
-    color: mode === currentMode ? 'primary.contrastText' : 'text.primary',
-    borderRadius: 1.5,
-    transition: 'all 0.2s ease-in-out',
-    position: 'relative',
-    overflow: 'visible',
-    '&:hover': {
-      transform: 'translateY(-1px)',
-      boxShadow: 1,
-    },
-    '&:active': {
-      transform: 'translateY(1px)',
-    },
-    '&::after':
-      mode === currentMode
-        ? {
-            content: '""',
-            position: 'absolute',
-            bottom: -16,
-            left: '50%',
-            width: 2,
-            height: 16,
-            bgcolor: 'primary.main',
-            transform: 'translateX(-50%)',
-          }
-        : {},
-  })
-
-  const descriptionStyles = {
-    width: '95%',
-    textAlign: 'center',
-    color: 'text.secondary',
-    p: 0.8,
-    borderRadius: 1,
-    borderColor: 'primary.main',
-    borderWidth: 1,
-    borderStyle: 'solid',
-    backgroundColor: 'background.paper',
-    wordBreak: 'break-word',
-    hyphens: 'auto',
-  }
-
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{
-          display: 'flex',
-          justifyContent: 'center',
-          py: 1,
-          position: 'relative',
-          zIndex: 2,
-        }}
-      >
-        {CLASH_MODES.map((mode) => (
-          <Paper
-            key={mode}
-            elevation={mode === currentMode ? 2 : 0}
-            onClick={() => onChangeMode(mode)}
-            sx={buttonStyles(mode)}
-          >
-            {MODE_ICONS[mode]}
-            <Typography
-              variant="body2"
-              sx={{
-                textTransform: 'capitalize',
-                fontWeight: mode === currentMode ? 600 : 400,
-              }}
-            >
-              {t(MODE_META[mode].label)}
-            </Typography>
-          </Paper>
-        ))}
-      </Stack>
-
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        gap: 1.5,
+        width: '100%',
+        flex: 1,
+      }}
+    >
       <Box
         sx={{
-          width: '100%',
-          my: 1,
-          position: 'relative',
-          display: 'flex',
-          justifyContent: 'center',
-          overflow: 'visible',
+          display: 'grid',
+          gridTemplateColumns: `repeat(${CLASH_MODES.length}, minmax(0, 1fr))`,
+          gap: 0.5,
+          p: '4px',
+          borderRadius: '10px',
+          bgcolor: 'var(--surface-muted)',
+          border: '1px solid var(--border-subtle)',
         }}
       >
-        <Typography variant="caption" component="div" sx={descriptionStyles}>
-          {modeDescription}
-        </Typography>
+        {CLASH_MODES.map((mode) => {
+          const isActive = mode === currentMode
+          return (
+            <Paper
+              key={mode}
+              elevation={0}
+              onClick={() => onChangeMode(mode)}
+              sx={(theme) => ({
+                cursor: 'pointer',
+                px: 1.25,
+                py: 0.9,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 0.75,
+                borderRadius: '7px',
+                bgcolor: isActive ? 'var(--surface-bg)' : 'transparent',
+                color: isActive ? 'primary.main' : 'text.secondary',
+                border: isActive
+                  ? '1px solid var(--border-subtle)'
+                  : '1px solid transparent',
+                boxShadow: isActive
+                  ? theme.palette.mode === 'light'
+                    ? '0 1px 3px rgba(15, 23, 42, 0.08)'
+                    : '0 1px 4px rgba(0, 0, 0, 0.35)'
+                  : 'none',
+                transition: 'all 150ms ease',
+                '&:hover': {
+                  color: isActive ? 'primary.main' : 'text.primary',
+                },
+                '& svg': {
+                  fontSize: 16,
+                },
+              })}
+            >
+              {MODE_ICONS[mode]}
+              <Typography
+                variant="body2"
+                noWrap
+                sx={{
+                  textTransform: 'capitalize',
+                  fontSize: '13px',
+                  fontWeight: isActive ? 600 : 500,
+                }}
+              >
+                {t(MODE_META[mode].label)}
+              </Typography>
+            </Paper>
+          )
+        })}
       </Box>
+
+      <Typography
+        variant="caption"
+        component="div"
+        sx={{
+          textAlign: 'center',
+          color: 'text.secondary',
+          fontSize: '12px',
+          lineHeight: 1.5,
+          px: 1,
+          wordBreak: 'break-word',
+          hyphens: 'auto',
+        }}
+      >
+        {modeDescription}
+      </Typography>
     </Box>
   )
 }

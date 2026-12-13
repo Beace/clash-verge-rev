@@ -49,29 +49,40 @@ const boxStyle: Pick<BoxProps, 'sx'> = {
     display: 'flex',
     alignItems: 'center',
     whiteSpace: 'nowrap',
+    fontVariantNumeric: 'tabular-nums',
   },
 }
 const memoryBoxStyle: Pick<BoxProps, 'sx'> = {
   sx: {
     ...boxStyle.sx,
     cursor: 'auto',
+    color: 'text.secondary',
   },
 }
 const iconStyle: Pick<SvgIconProps, 'sx'> = {
-  sx: { mr: '8px', fontSize: 16 },
+  sx: { mr: '6px', fontSize: 14 },
 }
 const valStyle: Pick<TypographyProps, 'component' | 'sx'> = {
   component: 'span',
-  sx: { flex: '1 1 56px', userSelect: 'none', textAlign: 'center' },
+  sx: {
+    flex: '1 1 56px',
+    userSelect: 'none',
+    textAlign: 'right',
+    fontSize: '12.5px',
+    fontWeight: 500,
+    fontVariantNumeric: 'tabular-nums',
+    pr: 0.75,
+  },
 }
 const unitStyle: Pick<TypographyProps, 'component' | 'color' | 'sx'> = {
   component: 'span',
-  color: 'grey.500',
+  color: 'text.secondary',
   sx: {
-    flex: '0 1 27px',
+    flex: '0 0 34px',
     userSelect: 'none',
-    fontSize: '12px',
+    fontSize: '11px',
     textAlign: 'right',
+    opacity: 0.8,
   },
 }
 
@@ -117,14 +128,20 @@ export const LayoutTraffic = () => {
       <Box sx={{ position: 'relative' }}>
         {trafficGraph && pageVisible && (
           <div
-            style={{ width: '100%', height: 60, marginBottom: 6 }}
+            style={{
+              width: '100%',
+              height: 44,
+              marginBottom: 8,
+              borderRadius: 6,
+              overflow: 'hidden',
+            }}
             onClick={trafficRef.current?.toggleStyle}
           >
             <TrafficGraph ref={trafficRef} />
           </div>
         )}
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.75 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.4 }}>
           <Box
             title={`${t('home.components.traffic.metrics.uploadSpeed')}`}
             {...boxStyle}
@@ -133,7 +150,10 @@ export const LayoutTraffic = () => {
               {...iconStyle}
               color={(traffic?.up || 0) > 0 ? 'secondary' : 'disabled'}
             />
-            <Typography {...valStyle} color="secondary">
+            <Typography
+              {...valStyle}
+              color={(traffic?.up || 0) > 0 ? 'secondary' : 'text.secondary'}
+            >
               {up}
             </Typography>
             <Typography {...unitStyle}>{upUnit}/s</Typography>
@@ -147,7 +167,10 @@ export const LayoutTraffic = () => {
               {...iconStyle}
               color={(traffic?.down || 0) > 0 ? 'primary' : 'disabled'}
             />
-            <Typography {...valStyle} color="primary">
+            <Typography
+              {...valStyle}
+              color={(traffic?.down || 0) > 0 ? 'primary' : 'text.secondary'}
+            >
               {down}
             </Typography>
             <Typography {...unitStyle}>{downUnit}/s</Typography>
@@ -157,10 +180,14 @@ export const LayoutTraffic = () => {
             <Box
               title={`${t('home.components.traffic.metrics.memoryUsage')} `}
               {...memoryBoxStyle}
-              color={'disabled'}
             >
-              <MemoryRounded {...iconStyle} />
-              <Typography {...valStyle}>{inuse}</Typography>
+              <MemoryRounded
+                {...iconStyle}
+                sx={{ ...iconStyle.sx, opacity: 0.7 }}
+              />
+              <Typography {...valStyle} color="text.secondary">
+                {inuse}
+              </Typography>
               <Typography {...unitStyle}>{inuseUnit}</Typography>
             </Box>
           )}
