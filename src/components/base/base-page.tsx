@@ -20,9 +20,9 @@ export const BasePage: React.FC<Props> = (props) => {
         <header data-tauri-drag-region="true" style={{ userSelect: 'none' }}>
           <Typography
             sx={{
-              fontSize: '16.5px',
+              fontSize: '15px',
               fontWeight: 600,
-              letterSpacing: '-0.015em',
+              letterSpacing: '-0.02em',
               color: 'text.primary',
             }}
             data-tauri-drag-region="true"
@@ -42,7 +42,7 @@ export const BasePage: React.FC<Props> = (props) => {
               backgroundColor: 'var(--canvas-bg)',
             }}
           >
-            <div className="base-content" style={contentStyle}>
+            <div className="base-content apple-page-enter" style={contentStyle}>
               {children}
             </div>
           </section>

@@ -35,14 +35,6 @@ const SettingPage = () => {
     openExternalUrl('https://t.me/clash_verge_re').catch(onError),
   )
 
-  const sectionCardSx = {
-    borderRadius: '12px',
-    backgroundColor: 'var(--surface-bg)',
-    border: '1px solid var(--border-subtle)',
-    boxShadow: 'var(--card-shadow)',
-    overflow: 'hidden',
-  }
-
   return (
     <SettingsSearch>
       {(searchHeader, results, hidden) => (
@@ -94,23 +86,23 @@ const SettingPage = () => {
           {results}
           <Grid
             container
-            spacing={1.5}
+            spacing={2.5}
             columns={{ xs: 6, sm: 6, md: 12 }}
             sx={{ display: hidden ? 'none' : undefined }}
           >
             <Grid size={6}>
-              <Box sx={{ ...sectionCardSx, mb: 1.5 }}>
+              <Box sx={{ mb: 2.25 }}>
                 <SettingSystem onError={onError} />
               </Box>
-              <Box sx={sectionCardSx}>
+              <Box>
                 <SettingClash onError={onError} />
               </Box>
             </Grid>
             <Grid size={6}>
-              <Box sx={{ ...sectionCardSx, mb: 1.5 }}>
+              <Box sx={{ mb: 2.25 }}>
                 <SettingVergeBasic onError={onError} />
               </Box>
-              <Box sx={sectionCardSx}>
+              <Box>
                 <SettingVergeAdvanced onError={onError} />
               </Box>
             </Grid>

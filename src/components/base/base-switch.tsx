@@ -15,19 +15,19 @@ export const Switch = styled((props: SwitchProps) => (
     {...props}
   />
 ))(({ theme }) => ({
-  width: 38,
-  height: 22,
+  width: 40,
+  height: 24,
   padding: 0,
   marginRight: 1,
   '& .MuiSwitch-switchBase': {
     padding: 0,
     margin: 2,
-    transitionDuration: '200ms',
+    transition: 'transform 320ms var(--apple-spring)',
     '&.Mui-checked': {
       transform: 'translateX(16px)',
       color: '#fff',
       '& + .MuiSwitch-track': {
-        backgroundColor: theme.palette.primary.main,
+        backgroundColor: theme.palette.success.main,
         opacity: 1,
         border: 0,
       },
@@ -36,8 +36,8 @@ export const Switch = styled((props: SwitchProps) => (
       },
     },
     '&.Mui-focusVisible .MuiSwitch-thumb': {
-      color: theme.palette.primary.main,
-      border: '4px solid #fff',
+      color: theme.palette.success.main,
+      border: '3px solid #fff',
     },
     '&.Mui-disabled .MuiSwitch-thumb': {
       color:
@@ -46,24 +46,30 @@ export const Switch = styled((props: SwitchProps) => (
           : theme.palette.grey[600],
     },
     '&.Mui-disabled + .MuiSwitch-track': {
-      opacity: theme.palette.mode === 'light' ? 0.65 : 0.3,
+      opacity: theme.palette.mode === 'light' ? 0.55 : 0.3,
     },
+  },
+  '&:active .MuiSwitch-switchBase:not(.Mui-disabled) .MuiSwitch-thumb': {
+    width: 24,
+  },
+  '&:active .MuiSwitch-switchBase.Mui-checked:not(.Mui-disabled)': {
+    transform: 'translateX(12px)',
   },
   '& .MuiSwitch-thumb': {
     boxSizing: 'border-box',
-    width: 18,
-    height: 18,
-    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.2)',
+    width: 20,
+    height: 20,
+    borderRadius: 999,
+    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.22), 0 0.5px 1px rgba(0, 0, 0, 0.14)',
+    transition: 'width 160ms var(--apple-fluid)',
   },
   '& .MuiSwitch-track': {
     borderRadius: 999,
     backgroundColor:
       theme.palette.mode === 'light'
-        ? 'rgba(15, 23, 42, 0.18)'
-        : 'rgba(255, 255, 255, 0.16)',
+        ? 'rgba(120, 120, 128, 0.24)'
+        : 'rgba(120, 120, 128, 0.36)',
     opacity: 1,
-    transition: theme.transitions.create(['background-color'], {
-      duration: 200,
-    }),
+    transition: 'background-color 240ms var(--apple-fluid)',
   },
 }))

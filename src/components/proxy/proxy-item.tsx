@@ -73,37 +73,42 @@ export const ProxyItem = (props: Props) => {
         selected={!unresolved && selected}
         onClick={unresolved ? undefined : () => onClick?.(member)}
         sx={[
-          { borderRadius: '9px' },
+          { borderRadius: '10px' },
           ({ palette: { mode, primary } }) => {
             const showDelay = delayValue > 0
 
             return {
               backgroundColor: 'var(--surface-bg)',
-              border: '1px solid var(--border-subtle)',
+              boxShadow: 'var(--card-shadow)',
               marginBottom: '6px',
               height: '40px',
               px: 1.5,
+              transition:
+                'transform 160ms var(--apple-spring), box-shadow 200ms var(--apple-fluid), background-color 180ms var(--apple-fluid)',
               '&:hover': {
-                backgroundColor: 'var(--surface-hover)',
-                borderColor: 'var(--border-strong)',
+                backgroundColor: 'var(--surface-bg)',
+                boxShadow: 'var(--card-shadow-hover)',
+              },
+              '&:active': {
+                transform: 'scale(0.99)',
               },
               '&:hover .the-check': { display: !showDelay ? 'block' : 'none' },
               '&:hover .the-delay': { display: showDelay ? 'block' : 'none' },
               '&:hover .the-icon': { display: 'none' },
               '&.Mui-selected': {
-                borderColor: alpha(
-                  primary.main,
-                  mode === 'light' ? 0.45 : 0.55,
-                ),
                 bgcolor:
                   mode === 'light'
-                    ? alpha(primary.main, 0.07)
-                    : alpha(primary.main, 0.14),
+                    ? alpha(primary.main, 0.08)
+                    : alpha(primary.main, 0.16),
+                boxShadow:
+                  mode === 'light'
+                    ? `inset 0 0 0 1.25px ${alpha(primary.main, 0.55)}, 0 2px 8px ${alpha(primary.main, 0.12)}`
+                    : `inset 0 0 0 1.25px ${alpha(primary.main, 0.65)}, 0 2px 10px rgba(0, 0, 0, 0.35)`,
                 '&:hover': {
                   bgcolor:
                     mode === 'light'
-                      ? alpha(primary.main, 0.1)
-                      : alpha(primary.main, 0.18),
+                      ? alpha(primary.main, 0.11)
+                      : alpha(primary.main, 0.2),
                 },
               },
             }

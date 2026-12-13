@@ -1,8 +1,4 @@
-import {
-  ExpandLessRounded,
-  ExpandMoreRounded,
-  InboxRounded,
-} from '@mui/icons-material'
+import { ExpandMoreRounded, InboxRounded } from '@mui/icons-material'
 import {
   alpha,
   Box,
@@ -190,24 +186,28 @@ const ProxyGroupHeader = (props: RenderProps) => {
   )
 
   return (
-    <div style={{ padding: '4px 12px' }}>
+    <div style={{ padding: '4px 14px' }}>
       <ListItemButton
         dense
         sx={(theme) => ({
           backgroundColor: 'var(--surface-bg)',
-          border: '1px solid var(--border-subtle)',
-          borderRadius: '10px',
-          py: 0.75,
+          borderRadius: '12px',
+          py: 0.85,
           px: 1.5,
           boxShadow:
             stickyed && headState?.open
               ? theme.palette.mode === 'light'
-                ? '0 4px 14px rgba(15, 23, 42, 0.08)'
-                : '0 4px 16px rgba(0, 0, 0, 0.4)'
+                ? '0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 6px 18px rgba(0, 0, 0, 0.09)'
+                : 'inset 0 0.5px 0 rgba(255, 255, 255, 0.16), 0 6px 20px rgba(0, 0, 0, 0.48)'
               : 'var(--card-shadow)',
+          transition:
+            'transform 160ms var(--apple-spring), box-shadow 220ms var(--apple-fluid), background-color 180ms var(--apple-fluid)',
           '&:hover': {
-            backgroundColor: 'var(--surface-hover)',
-            borderColor: 'var(--border-strong)',
+            backgroundColor: 'var(--surface-bg)',
+            boxShadow: 'var(--card-shadow-hover)',
+          },
+          '&:active': {
+            transform: 'scale(0.992)',
           },
         })}
         onClick={() => {
@@ -221,15 +221,14 @@ const ProxyGroupHeader = (props: RenderProps) => {
           <Box sx={{ display: 'flex', alignItems: 'center', width: '100%' }}>
             {toolsOnLeft ? toolsBlock : nameBlock}
             {toolsOnLeft ? nameBlock : toolsBlock}
-            {headState?.open ? (
-              <ExpandLessRounded
-                sx={{ fontSize: 19, color: 'text.secondary' }}
-              />
-            ) : (
-              <ExpandMoreRounded
-                sx={{ fontSize: 19, color: 'text.secondary' }}
-              />
-            )}
+            <ExpandMoreRounded
+              sx={{
+                fontSize: 19,
+                color: 'text.secondary',
+                transform: headState?.open ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 280ms var(--apple-fluid)',
+              }}
+            />
           </Box>
         </Box>
       </ListItemButton>

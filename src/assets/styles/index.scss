@@ -1,3 +1,4 @@
+@use "./apple-motion.scss";
 @use "./layout.scss";
 @use "./page.scss";
 @use "./font.scss";
@@ -5,6 +6,8 @@
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 
   user-select: none;
   -webkit-user-select: none;
@@ -13,22 +16,34 @@ body {
 }
 
 :root {
-  --primary-main: #2563eb;
-  --text-primary: #0f172a;
+  --primary-main: #007aff;
+  --text-primary: rgba(0, 0, 0, 0.88);
   --selection-color: #ffffff;
-  --scroller-color: rgba(15, 23, 42, 0.16);
-  --sidebar-bg: #f6f7f9;
-  --canvas-bg: #fafafb;
+  --scroller-color: rgba(0, 0, 0, 0.18);
+  --sidebar-bg: linear-gradient(
+    180deg,
+    rgba(244, 244, 248, 0.94) 0%,
+    rgba(235, 235, 242, 0.96) 100%
+  );
+  --toolbar-bg: rgba(242, 242, 247, 0.78);
+  --canvas-bg: #f2f2f7;
   --surface-bg: #ffffff;
-  --surface-hover: #f8fafc;
-  --surface-muted: #f1f5f9;
-  --border-subtle: rgba(15, 23, 42, 0.075);
-  --border-strong: rgba(15, 23, 42, 0.13);
-  --divider-color: rgba(15, 23, 42, 0.06);
-  --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-  --background-color: #fafafb;
-  --background-color-alpha: rgba(37, 99, 235, 0.09);
-  --border-radius: 10px;
+  --surface-hover: rgba(0, 0, 0, 0.03);
+  --surface-muted: rgba(118, 118, 128, 0.1);
+  --control-well: rgba(118, 118, 128, 0.12);
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --border-subtle: rgba(0, 0, 0, 0.06);
+  --border-strong: rgba(0, 0, 0, 0.12);
+  --divider-color: rgba(60, 60, 67, 0.1);
+  --card-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 12px rgba(0, 0, 0, 0.025);
+  --card-shadow-hover:
+    0 0 0 0.5px rgba(0, 0, 0, 0.09), 0 3px 8px rgba(0, 0, 0, 0.06),
+    0 8px 20px rgba(0, 0, 0, 0.04);
+  --background-color: #f2f2f7;
+  --background-color-alpha: rgba(0, 122, 255, 0.1);
+  --border-radius: 12px;
 }
 
 ::selection {

@@ -1,0 +1,82 @@
+:root {
+  --apple-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --apple-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  --apple-tactile: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --apple-duration-fast: 160ms;
+  --apple-duration-normal: 280ms;
+  --apple-duration-spring: 360ms;
+}
+
+@keyframes applePageIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes appleSheetIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes applePopoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes appleStatusPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(52, 199, 89, 0);
+  }
+}
+
+.apple-page-enter {
+  animation: applePageIn var(--apple-duration-normal) var(--apple-fluid) both;
+}
+
+.apple-card-enter {
+  animation: appleCardIn 320ms var(--apple-fluid) both;
+}
+
+.apple-status-dot {
+  animation: appleStatusPulse 2.4s var(--apple-fluid) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-page-enter,
+  .apple-card-enter,
+  .apple-status-dot {
+    animation: none !important;
+  }
+}

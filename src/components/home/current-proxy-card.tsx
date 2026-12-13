@@ -27,7 +27,6 @@ import {
   Tooltip,
   Typography,
   alpha,
-  useTheme,
 } from '@mui/material'
 import { useLockFn } from 'ahooks'
 import {
@@ -638,7 +637,6 @@ const PersistentProxySelect = ({
 export const CurrentProxyCard = () => {
   const { t } = useTranslation()
   const navigate = useNavigate()
-  const theme = useTheme()
   const { proxyView } = useProxiesData()
   const { rules } = useRulesData()
   const { clashConfig } = useClashConfigData()
@@ -1072,31 +1070,41 @@ export const CurrentProxyCard = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              p: 1,
-              mb: 2,
-              borderRadius: 1,
-              bgcolor: alpha(theme.palette.primary.main, 0.05),
-              border: `1px solid ${alpha(theme.palette.primary.main, 0.1)}`,
+              px: 1.5,
+              py: 1.15,
+              mb: 1.75,
+              borderRadius: '10px',
+              bgcolor: 'var(--surface-muted)',
             }}
           >
             <Box sx={{ minWidth: 0, flex: 1 }}>
               <Typography
-                variant="body1"
+                variant="body2"
                 noWrap
                 title={currentProxy?.name}
-                sx={{ fontWeight: 'medium' }}
+                sx={{
+                  fontWeight: 600,
+                  fontSize: '13.5px',
+                  letterSpacing: '-0.01em',
+                }}
               >
                 {currentProxy?.name ??
                   t('home.components.currentProxy.labels.noActiveNode')}
               </Typography>
 
               <Box
-                sx={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  flexWrap: 'wrap',
+                  gap: 0.5,
+                  mt: 0.4,
+                }}
               >
                 <Typography
                   variant="caption"
                   color="text.secondary"
-                  sx={{ mr: 1 }}
+                  sx={{ mr: 0.5, fontSize: '11.5px' }}
                 >
                   {currentProxy?.type}
                 </Typography>
@@ -1105,7 +1113,6 @@ export const CurrentProxyCard = () => {
                     size="small"
                     label={t('home.components.currentProxy.labels.globalMode')}
                     color="primary"
-                    sx={{ mr: 0.5 }}
                   />
                 )}
                 {isDirectMode && (
@@ -1113,23 +1120,62 @@ export const CurrentProxyCard = () => {
                     size="small"
                     label={t('home.components.currentProxy.labels.directMode')}
                     color="success"
-                    sx={{ mr: 0.5 }}
                   />
                 )}
                 {currentProxy?.udp && (
-                  <Chip size="small" label="UDP" variant="outlined" />
+                  <Chip
+                    size="small"
+                    label="UDP"
+                    sx={{
+                      height: 18,
+                      fontSize: '10px',
+                      bgcolor: 'var(--control-well)',
+                    }}
+                  />
                 )}
                 {currentProxy?.tfo && (
-                  <Chip size="small" label="TFO" variant="outlined" />
+                  <Chip
+                    size="small"
+                    label="TFO"
+                    sx={{
+                      height: 18,
+                      fontSize: '10px',
+                      bgcolor: 'var(--control-well)',
+                    }}
+                  />
                 )}
                 {currentProxy?.xudp && (
-                  <Chip size="small" label="XUDP" variant="outlined" />
+                  <Chip
+                    size="small"
+                    label="XUDP"
+                    sx={{
+                      height: 18,
+                      fontSize: '10px',
+                      bgcolor: 'var(--control-well)',
+                    }}
+                  />
                 )}
                 {currentProxy?.mptcp && (
-                  <Chip size="small" label="MPTCP" variant="outlined" />
+                  <Chip
+                    size="small"
+                    label="MPTCP"
+                    sx={{
+                      height: 18,
+                      fontSize: '10px',
+                      bgcolor: 'var(--control-well)',
+                    }}
+                  />
                 )}
                 {currentProxy?.smux && (
-                  <Chip size="small" label="SMUX" variant="outlined" />
+                  <Chip
+                    size="small"
+                    label="SMUX"
+                    sx={{
+                      height: 18,
+                      fontSize: '10px',
+                      bgcolor: 'var(--control-well)',
+                    }}
+                  />
                 )}
               </Box>
             </Box>
@@ -1139,7 +1185,13 @@ export const CurrentProxyCard = () => {
                 size="small"
                 label={delayManager.formatDelay(currentDelay)}
                 color={convertDelayColor(currentDelay)}
-                sx={{ flexShrink: 0, ml: 1 }}
+                sx={{
+                  flexShrink: 0,
+                  ml: 1,
+                  fontWeight: 600,
+                  fontVariantNumeric: 'tabular-nums',
+                  borderRadius: '999px',
+                }}
               />
             )}
           </Box>

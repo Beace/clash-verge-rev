@@ -1,5 +1,7 @@
-import { Button, ButtonGroup } from '@mui/material'
+import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { AppleSegmentedControl } from '@/components/base'
 
 type ThemeValue = IVergeConfig['theme_mode']
 
@@ -8,24 +10,27 @@ interface Props {
   onChange?: (value: ThemeValue) => void
 }
 
+const MODES = ['light', 'dark', 'system'] as const
+
 export const ThemeModeSwitch = (props: Props) => {
   const { value, onChange } = props
   const { t } = useTranslation()
 
-  const modes = ['light', 'dark', 'system'] as const
+  const options = useMemo(
+    () =>
+      MODES.map((mode) => ({
+        value: mode,
+        label: t(`settings.sections.appearance.${mode}`),
+      })),
+    [t],
+  )
 
   return (
-    <ButtonGroup size="small" sx={{ my: '4px' }}>
-      {modes.map((mode) => (
-        <Button
-          key={mode}
-          variant={mode === value ? 'contained' : 'outlined'}
-          onClick={() => onChange?.(mode)}
-          sx={{ textTransform: 'capitalize' }}
-        >
-          {t(`settings.sections.appearance.${mode}`)}
-        </Button>
-      ))}
-    </ButtonGroup>
+    <AppleSegmentedControl
+      size="sm"
+      options={options}
+      value={value}
+      onChange={(next) => onChange?.(next)}
+    />
   )
 }

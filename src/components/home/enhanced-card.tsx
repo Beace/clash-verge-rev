@@ -40,26 +40,27 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
 
     return (
       <Box
+        className="apple-card-enter"
         sx={{
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          borderRadius: '12px',
+          borderRadius: '14px',
           backgroundColor: 'var(--surface-bg)',
-          border: '1px solid var(--border-subtle)',
           boxShadow: 'var(--card-shadow)',
-          transition: 'border-color 150ms ease, box-shadow 150ms ease',
+          transition:
+            'box-shadow 220ms var(--apple-fluid), transform 220ms var(--apple-fluid)',
         }}
         ref={ref}
       >
         <Box
           sx={{
             px: 2,
-            py: 1.25,
+            pt: 1.65,
+            pb: 0.75,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            borderBottom: '1px solid var(--divider-color)',
           }}
         >
           <Box
@@ -76,15 +77,15 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                borderRadius: '8px',
-                width: 28,
-                height: 28,
-                mr: 1.25,
+                borderRadius: '7px',
+                width: 24,
+                height: 24,
+                mr: 1,
                 flexShrink: 0,
-                backgroundColor: alpha(theme.palette[iconColor].main, 0.1),
+                backgroundColor: alpha(theme.palette[iconColor].main, 0.14),
                 color: theme.palette[iconColor].main,
                 '& svg': {
-                  fontSize: 17,
+                  fontSize: 15,
                 },
               }}
             >
@@ -97,8 +98,8 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
                   sx={{
                     ...titleTruncateStyle,
                     fontWeight: 600,
-                    fontSize: '14px',
-                    letterSpacing: '-0.01em',
+                    fontSize: '13.5px',
+                    letterSpacing: '-0.015em',
                     color: 'text.primary',
                   }}
                   title={title}
@@ -117,7 +118,9 @@ export const EnhancedCard = forwardRef<HTMLElement, EnhancedCardProps>(
             flex: 1,
             display: 'flex',
             flexDirection: 'column',
-            p: noContentPadding ? 0 : 2,
+            px: noContentPadding ? 0 : 2,
+            pt: noContentPadding ? 0 : 0.75,
+            pb: noContentPadding ? 0 : 1.75,
             ...(minHeight && { minHeight }),
           }}
         >

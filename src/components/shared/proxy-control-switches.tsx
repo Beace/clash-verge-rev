@@ -86,25 +86,30 @@ const SwitchRow = ({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        p: 1,
-        pr: 2,
-        borderRadius: 1.5,
+        px: 1.25,
+        py: 0.85,
+        pr: 1.5,
+        borderRadius: '9px',
         bgcolor: highlight
-          ? alpha(theme.palette.success.main, 0.07)
+          ? alpha(theme.palette.success.main, 0.08)
           : 'transparent',
-        opacity: disabled ? 0.6 : 1,
-        transition: 'background-color 0.3s',
+        opacity: disabled ? 0.55 : 1,
+        transition: 'background-color 240ms var(--apple-fluid)',
       }}
     >
       <Box sx={{ display: 'flex', alignItems: 'center' }}>
         {active ? (
-          <PlayCircleOutlineRounded sx={{ color: 'success.main', mr: 1 }} />
+          <PlayCircleOutlineRounded
+            sx={{ color: 'success.main', mr: 1, fontSize: 19 }}
+          />
         ) : (
-          <PauseCircleOutlineRounded sx={{ color: 'text.disabled', mr: 1 }} />
+          <PauseCircleOutlineRounded
+            sx={{ color: 'text.disabled', mr: 1, fontSize: 19 }}
+          />
         )}
         <Typography
-          variant="subtitle1"
-          sx={{ fontWeight: 500, fontSize: '15px' }}
+          variant="subtitle2"
+          sx={{ fontWeight: 500, fontSize: '13.5px', letterSpacing: '-0.01em' }}
         >
           {label}
         </Typography>
@@ -112,7 +117,7 @@ const SwitchRow = ({
           title={infoTitle}
           icon={SettingsRounded}
           onClick={onInfoClick}
-          sx={{ ml: 1 }}
+          sx={{ ml: 0.75 }}
         />
         {extraIcons}
       </Box>

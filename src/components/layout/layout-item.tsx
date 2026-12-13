@@ -33,68 +33,72 @@ export const LayoutItem = (props: Props) => {
     <ListItem
       ref={sortable?.ref}
       style={sortable?.style}
-      sx={{ py: 0.25, px: 0, maxWidth: 250, mx: 'auto' }}
+      sx={{ py: '1.5px', px: 0, maxWidth: 250, mx: 'auto' }}
     >
       <ListItemButton
         ref={sortable?.handleRef}
         selected={!!match}
         sx={[
           {
-            borderRadius: '8px',
-            height: 35,
-            px: 1.25,
+            borderRadius: '7px',
+            height: 32,
+            px: 1.15,
             py: 0,
-            gap: 1.25,
+            gap: 1.1,
             cursor: 'pointer',
+            transition:
+              'transform 160ms var(--apple-spring), background-color 180ms var(--apple-fluid), color 160ms var(--apple-fluid), box-shadow 180ms var(--apple-fluid)',
+            '&:active': {
+              transform: 'scale(0.972)',
+            },
             '& .MuiListItemIcon-root': {
-              minWidth: 20,
-              color: 'text.secondary',
-              transition: 'color 150ms ease',
+              minWidth: 18,
+              color: 'primary.main',
+              opacity: 0.85,
+              transition:
+                'color 160ms var(--apple-fluid), opacity 160ms var(--apple-fluid)',
               '& svg': {
-                fontSize: 19,
+                fontSize: 17.5,
               },
             },
             '& .MuiListItemText-root': {
               margin: 0,
             },
             '& .MuiListItemText-primary': {
-              color: 'text.secondary',
-              fontSize: '13.5px',
+              color: 'text.primary',
+              fontSize: '13px',
               fontWeight: 500,
-              letterSpacing: '-0.005em',
-              transition: 'color 150ms ease',
+              letterSpacing: '-0.008em',
+              transition: 'color 160ms var(--apple-fluid)',
             },
             '&:hover': {
+              bgcolor: 'action.hover',
               '& .MuiListItemIcon-root': {
-                color: 'text.primary',
-              },
-              '& .MuiListItemText-primary': {
-                color: 'text.primary',
+                opacity: 1,
               },
             },
           },
           ({ palette: { mode, primary } }) => {
-            const bgcolor =
+            const selectedBg = primary.main
+            const selectedShadow =
               mode === 'light'
-                ? alpha(primary.main, 0.1)
-                : alpha(primary.main, 0.18)
-            const activeColor = mode === 'light' ? primary.main : primary.light
+                ? `inset 0 0.5px 0 rgba(255, 255, 255, 0.25), 0 1px 2px ${alpha(primary.main, 0.28)}`
+                : `inset 0 0.5px 0 rgba(255, 255, 255, 0.2), 0 1px 4px rgba(0, 0, 0, 0.36)`
             return {
               '&.Mui-selected': {
-                bgcolor,
+                bgcolor: selectedBg,
+                boxShadow: selectedShadow,
                 '& .MuiListItemIcon-root': {
-                  color: activeColor,
+                  color: '#FFFFFF',
+                  opacity: 1,
                 },
                 '& .MuiListItemText-primary': {
-                  color: mode === 'light' ? primary.dark : '#FFFFFF',
+                  color: '#FFFFFF',
                   fontWeight: 600,
                 },
               },
               '&.Mui-selected:hover': {
-                bgcolor:
-                  mode === 'light'
-                    ? alpha(primary.main, 0.14)
-                    : alpha(primary.main, 0.24),
+                bgcolor: selectedBg,
               },
             }
           },

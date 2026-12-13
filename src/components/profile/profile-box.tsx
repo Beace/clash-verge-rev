@@ -15,30 +15,33 @@ export const ProfileBox = styled(Box)(
       cursor: 'pointer',
       textAlign: 'left',
       width: '100%',
-      padding: '10px 14px',
+      padding: '11px 14px',
       boxSizing: 'border-box',
       backgroundColor: isSelected
         ? mode === 'light'
-          ? alpha(primary.main, 0.05)
-          : alpha(primary.main, 0.12)
+          ? alpha(primary.main, 0.08)
+          : alpha(primary.main, 0.16)
         : 'var(--surface-bg)',
-      border: isSelected
-        ? `1px solid ${alpha(primary.main, mode === 'light' ? 0.45 : 0.55)}`
-        : '1px solid var(--border-subtle)',
-      boxShadow: 'var(--card-shadow)',
-      borderRadius: '11px',
+      boxShadow: isSelected
+        ? mode === 'light'
+          ? `inset 0 0 0 1.25px ${alpha(primary.main, 0.55)}, 0 2px 10px ${alpha(primary.main, 0.12)}`
+          : `inset 0 0 0 1.25px ${alpha(primary.main, 0.65)}, 0 2px 12px rgba(0, 0, 0, 0.36)`
+        : 'var(--card-shadow)',
+      borderRadius: '12px',
       color,
       transition:
-        'background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease',
+        'transform 160ms var(--apple-spring), background-color 180ms var(--apple-fluid), box-shadow 200ms var(--apple-fluid)',
       '&:hover': {
         backgroundColor: isSelected
           ? mode === 'light'
-            ? alpha(primary.main, 0.08)
-            : alpha(primary.main, 0.16)
-          : 'var(--surface-hover)',
-        borderColor: isSelected
-          ? alpha(primary.main, 0.65)
-          : 'var(--border-strong)',
+            ? alpha(primary.main, 0.11)
+            : alpha(primary.main, 0.2)
+          : 'var(--surface-bg)',
+        boxShadow: isSelected ? undefined : 'var(--card-shadow-hover)',
+        transform: 'translateY(-1px)',
+      },
+      '&:active': {
+        transform: 'scale(0.985)',
       },
       '& h2': { color: h2color },
     }
